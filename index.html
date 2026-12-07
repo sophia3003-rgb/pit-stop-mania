@@ -2,525 +2,461 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Pit Stop Mania: sorvetes, açaí, picolés, milk-shakes e muito mais. Confira nossas opções!">
-
-    <title>Pit Stop Mania | Sua pausa mais gostosa</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --vermelho: #D71920;
-            --amarelo: #FFC928;
-            --preto: #222222;
-            --branco: #FFFFFF;
-            --cinza: #F6F6F6;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'DM Sans', sans-serif;
-            color: var(--preto);
-            background: var(--branco);
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        button {
-            font-family: inherit;
-            cursor: pointer;
-        }
-
-        /* CABEÇALHO */
-
-        header {
-            width: 100%;
-            min-height: 85px;
-            padding: 0 7%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 25px;
-            background: white;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 15px #0000000c;
-        }
-
-        .logo {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 900;
-            font-size: 25px;
-            color: var(--vermelho);
-            line-height: 1;
-        }
-
-        .logo span {
-            display: block;
-            color: var(--preto);
-            font-size: 11px;
-            letter-spacing: 5px;
-            margin-top: 5px;
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 30px;
-        }
-
-        nav a {
-            font-size: 14px;
-            font-weight: 600;
-            transition: .3s;
-        }
-
-        nav a:hover {
-            color: var(--vermelho);
-        }
-
-        .botao-pedido {
-            background: var(--vermelho);
-            color: white;
-            padding: 13px 22px;
-            border-radius: 30px;
-            font-weight: 700;
-            font-size: 14px;
-            border: none;
-            transition: .3s;
-        }
-
-        .botao-pedido:hover {
-            background: #a90e15;
-            transform: translateY(-2px);
-        }
-
-        /* DESTAQUE PRINCIPAL */
-
-        .hero {
-            min-height: 560px;
-            padding: 70px 8%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 40px;
-            background: linear-gradient(115deg, #fff 55%, #fff5e4);
-            overflow: hidden;
-        }
-
-        .hero-conteudo {
-            max-width: 550px;
-        }
-
-        .etiqueta {
-            display: inline-block;
-            color: var(--vermelho);
-            background: #fff0ed;
-            padding: 9px 16px;
-            border-radius: 30px;
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 1px;
-            margin-bottom: 25px;
-        }
-
-        .hero h1 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: clamp(38px, 5vw, 65px);
-            line-height: 1.12;
-            font-weight: 900;
-            margin-bottom: 22px;
-        }
-
-        .hero h1 span {
-            color: var(--vermelho);
-        }
-
-        .hero p {
-            color: #666;
-            font-size: 17px;
-            line-height: 1.8;
-            margin-bottom: 30px;
-            max-width: 460px;
-        }
-
-        .hero-imagem {
-            width: 44%;
-            max-width: 500px;
-            aspect-ratio: 1;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 12px solid white;
-            box-shadow: 0 20px 60px #00000018;
-            position: relative;
-        }
-
-        .hero-imagem img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* CATEGORIAS */
-
-        .secao {
-            padding: 85px 8%;
-        }
-
-        .titulo-secao {
-            text-align: center;
-            margin-bottom: 45px;
-        }
-
-        .titulo-secao span {
-            color: var(--vermelho);
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 2px;
-        }
-
-        .titulo-secao h2 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: clamp(27px, 4vw, 38px);
-            margin-top: 10px;
-        }
-
-        .titulo-secao p {
-            color: #777;
-            margin-top: 12px;
-        }
-
-        .categorias {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .categoria {
-            background: var(--cinza);
-            border-radius: 18px;
-            padding: 30px 20px;
-            text-align: center;
-            transition: .3s;
-            border: 1px solid transparent;
-        }
-
-        .categoria:hover {
-            background: white;
-            border-color: var(--amarelo);
-            transform: translateY(-5px);
-            box-shadow: 0 12px 30px #0000000c;
-        }
-
-        .categoria .icone {
-            font-size: 38px;
-            margin-bottom: 14px;
-        }
-
-        .categoria h3 {
-            font-size: 17px;
-            font-weight: 800;
-        }
-
-        /* BANNER */
-
-        .banner {
-            margin: 0 8% 80px;
-            padding: 55px;
-            border-radius: 24px;
-            background: var(--vermelho);
-            color: white;
-            text-align: center;
-        }
-
-        .banner h2 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: clamp(25px, 4vw, 38px);
-            margin-bottom: 15px;
-        }
-
-        .banner p {
-            line-height: 1.7;
-            margin-bottom: 25px;
-            color: #ffffffdf;
-        }
-
-        .botao-amarelo {
-            display: inline-block;
-            background: var(--amarelo);
-            color: var(--preto);
-            padding: 14px 28px;
-            border-radius: 30px;
-            font-weight: 800;
-            border: none;
-        }
-
-        /* RODAPÉ */
-
-        footer {
-            background: var(--preto);
-            color: white;
-            padding: 45px 8% 25px;
-            text-align: center;
-        }
-
-        footer .logo {
-            color: var(--amarelo);
-            display: inline-block;
-        }
-
-        footer .logo span {
-            color: white;
-        }
-
-        footer p {
-            color: #bbbbbb;
-            font-size: 13px;
-            margin-top: 20px;
-            line-height: 1.8;
-        }
-
-        .direitos {
-            border-top: 1px solid #ffffff20;
-            margin-top: 30px;
-            padding-top: 20px;
-            color: #999;
-            font-size: 12px;
-        }
-
-        /* CELULAR */
-
-        @media (max-width: 800px) {
-            header {
-                padding: 20px 5%;
-                flex-wrap: wrap;
-            }
-
-            nav {
-                order: 3;
-                width: 100%;
-                justify-content: center;
-                flex-wrap: wrap;
-                gap: 17px;
-            }
-
-            .hero {
-                flex-direction: column;
-                text-align: center;
-                padding: 65px 7%;
-            }
-
-            .hero-conteudo {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .hero-imagem {
-                width: 75%;
-            }
-
-            .categorias {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .banner {
-                padding: 40px 20px;
-            }
-        }
-
-        @media (max-width: 450px) {
-            .categorias {
-                grid-template-columns: 1fr 1fr;
-                gap: 12px;
-            }
-
-            .categoria {
-                padding: 22px 10px;
-            }
-
-            .hero h1 {
-                font-size: 38px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pit Stop Mania | Seu momento mais gostoso</title>
+<style>
+:root {
+  --red: #d71920;
+  --yellow: #ffc928;
+  --dark: #222;
+  --light: #fff;
+  --gray: #f5f5f5;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Arial, sans-serif;
+  color: var(--dark);
+  background: var(--gray);
+}
+header {
+  background: white;
+  padding: 18px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 4px solid var(--yellow);
+}
+.logo { font-size: 25px; font-weight: 900; color: var(--red); }
+.logo span { color: var(--dark); }
+header a {
+  color: var(--dark);
+  text-decoration: none;
+  font-weight: bold;
+}
+.hero {
+  background: linear-gradient(120deg, #b90e17, #ed3038);
+  color: white;
+  padding: 65px 7%;
+  text-align: center;
+}
+.hero h1 { font-size: clamp(32px, 6vw, 55px); margin-bottom: 14px; }
+.hero p { font-size: 18px; }
+.hero strong { color: var(--yellow); }
+.info {
+  background: var(--yellow);
+  padding: 15px;
+  text-align: center;
+  font-weight: bold;
+}
+main { max-width: 1150px; margin: auto; padding: 35px 18px; }
+.section-title { margin: 28px 0 18px; font-size: 27px; }
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+.categories a {
+  background: white;
+  color: var(--red);
+  padding: 10px 15px;
+  border-radius: 22px;
+  text-decoration: none;
+  font-weight: bold;
+  border: 1px solid #eee;
+}
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+.product {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 3px 14px #0000000c;
+}
+.product .emoji { font-size: 42px; margin-bottom: 12px; }
+.product h3 { margin-bottom: 8px; }
+.product p { color: #666; font-size: 14px; min-height: 35px; }
+.price { color: var(--red); font-size: 20px; font-weight: 900; margin: 13px 0; }
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 16px;
+  background: var(--red);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { opacity: .9; }
+.custom {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+}
+.custom label { display: block; font-weight: bold; margin: 13px 0 6px; }
+select, input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: white;
+}
+.cart {
+  background: white;
+  border-radius: 15px;
+  padding: 22px;
+  margin-top: 40px;
+}
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+.cart-item button { padding: 6px 10px; background: #555; }
+.total { font-size: 23px; font-weight: 900; margin: 20px 0; }
+.checkout { width: 100%; font-size: 16px; }
+.note { color: #666; font-size: 13px; margin-top: 10px; }
+footer {
+  margin-top: 45px;
+  background: var(--dark);
+  color: white;
+  padding: 30px 7%;
+  text-align: center;
+  line-height: 1.8;
+}
+footer a { color: var(--yellow); }
+@media(max-width:600px) {
+  header { flex-direction: column; }
+  .hero { padding: 48px 18px; }
+}
+</style>
 </head>
-
 <body>
 
-    <!-- CABEÇALHO -->
+<header>
+  <div class="logo">PIT STOP <span>MANIA</span></div>
+  <a href="#carrinho">Meu carrinho 🛒</a>
+</header>
 
-    <header>
-        <a href="#" class="logo">
-            PIT STOP
-            <span>MANIA</span>
-        </a>
+<section class="hero">
+  <h1>Sua pausa mais gostosa!</h1>
+  <p>Escolha seus favoritos e peça sem sair de casa.</p>
+  <p><strong>Entrega e retirada disponíveis.</strong></p>
+</section>
 
-        <nav>
-            <a href="#">Início</a>
-            <a href="#categorias">Cardápio</a>
-            <a href="#sobre">Sobre nós</a>
-            <a href="#contato">Contato</a>
-        </nav>
+<div class="info">
+  Entrega em Carlos Chagas: R$ 5,00 · Retirada na loja: grátis
+</div>
 
-        <a href="#categorias" class="botao-pedido">
-            Fazer pedido
-        </a>
-    </header>
+<main>
+  <h2 class="section-title">O que você está procurando?</h2>
+  <nav class="categories">
+    <a href="#acai">Açaí e cupuaçu</a>
+    <a href="#milkshake">Milk-shakes</a>
+    <a href="#sorvetes">Sorvetes</a>
+    <a href="#picoles">Picolés</a>
+    <a href="#bebidas">Bebidas</a>
+    <a href="#salgados">Salgados</a>
+    <a href="#gelos">Gelos</a>
+    <a href="#hortifruti">Hortifruti</a>
+  </nav>
 
-    <!-- DESTAQUE PRINCIPAL -->
+  <section id="acai">
+    <h2 class="section-title">Açaí e cupuaçu</h2>
+    <div class="custom">
+      <h3>Monte seu açaí ou cupuaçu</h3>
+      <p>Escolha o tamanho e personalize com seus acompanhamentos.</p>
+      <label for="tipoAcai">Produto</label>
+      <select id="tipoAcai">
+        <option>Açaí</option>
+        <option>Cupuaçu</option>
+        <option>Açaí com cupuaçu</option>
+        <option>Frozen</option>
+        <option>Açaí zero</option>
+      </select>
+      <label for="tamanhoAcai">Tamanho</label>
+      <select id="tamanhoAcai">
+        <option value="10">250 ml — R$ 10,00</option>
+        <option value="12">300 ml — R$ 12,00</option>
+        <option value="15">500 ml — R$ 15,00</option>
+        <option value="20">700 ml — R$ 20,00</option>
+        <option value="22">1 litro — R$ 22,00</option>
+      </select>
+      <label for="ingredientes">Ingredientes (até 2 inclusos)</label>
+      <select id="ingredientes" multiple size="4">
+        <option>Leite em pó</option><option>Granola</option>
+        <option>Paçoca</option><option>Sucrilhos</option>
+        <option>Choco Balls</option><option>Ovomaltine</option>
+        <option>Flocos de arroz</option>
+      </select>
+      <label for="frutas">Frutas (até 2 inclusas)</label>
+      <select id="frutas" multiple size="4">
+        <option>Banana</option><option>Morango</option>
+        <option>Manga</option><option>Uva</option>
+        <option>Kiwi</option><option>Abacaxi</option>
+        <option>Pêssego</option>
+      </select>
+      <label for="coberturas">Coberturas (até 2 inclusas)</label>
+      <select id="coberturas" multiple size="4">
+        <option>Leite condensado</option><option>Mel</option>
+        <option>Nutella</option><option>Chantilly</option>
+        <option>Mousse</option><option>Mousse de morango</option>
+        <option>Cobertura de sorvete</option>
+      </select>
+      <label for="extras">Adicionais pagos (R$ 4,00 cada)</label>
+      <select id="extras" multiple size="4">
+        <option>Castanha</option><option>Confetes</option>
+        <option>Nutella extra</option><option>Morango extra</option>
+        <option>Bis</option><option>Kit Kat</option><option>Mousse extra</option>
+      </select>
+      <button onclick="adicionarAcai()">Adicionar ao carrinho</button>
+      <p class="note">Selecione até 2 opções em cada grupo incluso. Cada adicional extra custa R$ 4,00.</p>
+    </div>
+  </section>
 
-    <main>
-        <section class="hero">
+  <section id="milkshake">
+    <h2 class="section-title">Milk-shakes</h2>
+    <div class="products" id="listaMilk"></div>
+  </section>
 
-            <div class="hero-conteudo">
+  <section id="sorvetes">
+    <h2 class="section-title">Sorvetes de 1 litro</h2>
+    <div class="products" id="listaSorvetes"></div>
+  </section>
 
-                <span class="etiqueta">
-                    SEU MOMENTO MERECE MAIS SABOR
-                </span>
+  <section id="picoles">
+    <h2 class="section-title">Picolés</h2>
+    <div class="products" id="listaPicoles"></div>
+  </section>
 
-                <h1>
-                    Sua pausa mais <span>gostosa!</span>
-                </h1>
+  <section id="bebidas">
+    <h2 class="section-title">Bebidas</h2>
+    <div class="products" id="listaBebidas"></div>
+  </section>
 
-                <p>
-                    Sorvetes, açaí, milk-shakes e muito mais.
-                    Encontre seu favorito e aproveite cada momento
-                    com o Pit Stop Mania.
-                </p>
+  <section id="salgados">
+    <h2 class="section-title">Salgados fritos</h2>
+    <div class="products" id="listaSalgados"></div>
+    <p class="note">Preços e disponibilidade serão atualizados pela administração.</p>
+  </section>
 
-                <a href="#categorias" class="botao-pedido">
-                    Conheça nosso cardápio
-                </a>
+  <section id="gelos">
+    <h2 class="section-title">Gelos</h2>
+    <div class="products" id="listaGelos"></div>
+  </section>
 
-            </div>
+  <section id="hortifruti">
+    <h2 class="section-title">Hortifruti</h2>
+    <div class="products">
+      <article class="product">
+        <div class="emoji">🥬</div>
+        <h3>Verduras e legumes</h3>
+        <p>Consulte os produtos disponíveis e seus preços.</p>
+        <div class="price">Consulte</div>
+      </article>
+    </div>
+  </section>
 
-            <div class="hero-imagem">
-                <img
-                    src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=900"
-                    alt="Sorvetes variados em uma apresentação especial"
-                >
-            </div>
+  <section class="cart" id="carrinho">
+    <h2>Seu carrinho 🛒</h2>
+    <div id="itensCarrinho">Seu carrinho está vazio.</div>
+    <div class="total" id="total">Total: R$ 0,00</div>
 
-        </section>
+    <label for="entrega">Como deseja receber?</label>
+    <select id="entrega" onchange="atualizarTotal()">
+      <option value="5">Entrega — R$ 5,00</option>
+      <option value="0">Retirada na loja — grátis</option>
+    </select>
 
-        <!-- CATEGORIAS -->
+    <label for="pagamento">Forma de pagamento</label>
+    <select id="pagamento">
+      <option>Pix</option>
+      <option>Dinheiro</option>
+      <option>Cartão</option>
+    </select>
 
-        <section class="secao" id="categorias">
+    <label for="nome">Seu nome</label>
+    <input id="nome" placeholder="Digite seu nome">
 
-            <div class="titulo-secao">
-                <span>ENCONTRE SEU FAVORITO</span>
-                <h2>O que você está com vontade?</h2>
-                <p>Temos opções para todos os gostos e momentos.</p>
-            </div>
+    <label for="endereco">Endereço para entrega (se necessário)</label>
+    <input id="endereco" placeholder="Rua, número e bairro">
 
-            <div class="categorias">
+    <button class="checkout" onclick="finalizarPedido()">Finalizar pedido pelo WhatsApp</button>
+    <p class="note">Pedidos atendidos pela unidade 3 do Pit Stop Mania.</p>
+  </section>
+</main>
 
-                <div class="categoria">
-                    <div class="icone">🍦</div>
-                    <h3>Sorvetes</h3>
-                </div>
+<footer>
+  <h2>PIT STOP MANIA</h2>
+  <p>Rua Marechal Deodoro, nº 127 — Carlos Chagas/MG</p>
+  <p>Todos os dias: 9h às 21h · Domingo: até 17h</p>
+  <p>WhatsApp: (33) 8822-5383</p>
+</footer>
 
-                <div class="categoria">
-                    <div class="icone">🍡</div>
-                    <h3>Picolés</h3>
-                </div>
+<script>
+const carrinho = [];
 
-                <div class="categoria">
-                    <div class="icone">🍧</div>
-                    <h3>Açaí</h3>
-                </div>
+const sabores = ["Chocolate","Maracujá","Creme","Morango","Flocos","Blue Ice","Amendoim","Coco"];
 
-                <div class="categoria">
-                    <div class="icone">🥤</div>
-                    <h3>Milk-shakes</h3>
-                </div>
+function card(titulo, descricao, preco, emoji, acao) {
+  return `<article class="product">
+    <div class="emoji">${emoji}</div>
+    <h3>${titulo}</h3>
+    <p>${descricao}</p>
+    <div class="price">${preco}</div>
+    <button onclick="${acao}">Adicionar ao carrinho</button>
+  </article>`;
+}
 
-                <div class="categoria">
-                    <div class="icone">🍨</div>
-                    <h3>Casquinhas</h3>
-                </div>
+document.getElementById("listaMilk").innerHTML = [300,500,700].map((ml,i) =>
+  card("Milk-shake "+ml+" ml", sabores.join(", "), "R$ "+[10,12,15][i]+",00", "🥤",
+  `adicionar('${"Milk-shake "+ml+" ml"}',${[10,12,15][i]})`)
+).join("");
 
-                <div class="categoria">
-                    <div class="icone">🧊</div>
-                    <h3>Potes de sorvete</h3>
-                </div>
+document.getElementById("listaSorvetes").innerHTML =
+  card("Sorvete artesanal — 1 litro", sabores.join(", "), "R$ 15,00", "🍨",
+  "adicionar('Sorvete artesanal 1 litro',15)") +
+  card("Sorvetes de marca — 1 litro", "Marcas e sabores variados. Consulte a disponibilidade.", "A partir de R$ 30,00", "🍦",
+  "alert('Consulte a loja para confirmar a marca e o preço.')");
 
-                <div class="categoria">
-                    <div class="icone">🥤</div>
-                    <h3>Bebidas</h3>
-                </div>
+document.getElementById("listaPicoles").innerHTML =
+  card("Picolé tradicional ou especial", "Sabores variados.", "R$ 3,00", "🍡",
+  "adicionar('Picolé tradicional ou especial',3)") +
+  card("Picolés de marca", "Nestlé, Hibom, Magnum e outros. Consulte os sabores.", "A partir de R$ 12,00", "🍦",
+  "alert('Consulte a loja para confirmar o produto e o preço.')");
 
-                <div class="categoria">
-                    <div class="icone">🥟</div>
-                    <h3>Salgados</h3>
-                </div>
+document.getElementById("listaBebidas").innerHTML =
+  card("Refrigerante em lata", "Coca-Cola, Fanta, Pepsi, Guaraná e Sukita.", "R$ 4,00", "🥤",
+  "adicionar('Refrigerante em lata',4)") +
+  card("Refrigerante 2 litros", "Marcas e preços variados.", "Consulte", "🥤",
+  "alert('Consulte os preços disponíveis pelo WhatsApp.')") +
+  card("Água mineral", "Com ou sem gás.", "R$ 4,00", "💧",
+  "adicionar('Água mineral',4)") +
+  card("Energéticos", "Marcas e opções variadas.", "A partir de R$ 10,00", "⚡",
+  "alert('Consulte a loja para confirmar o produto e o preço.')");
 
-                <div class="categoria">
-                    <div class="icone">✨</div>
-                    <h3>Outros produtos</h3>
-                </div>
+document.getElementById("listaSalgados").innerHTML =
+  ["Frango","Catupiry","Carne","Queijo e presunto"].map(s =>
+    card("Salgado de "+s, "Salgado frito.", "Preço a consultar", "🥟",
+    `alert('O preço do salgado de ${s} será confirmado pela loja.')`)
+  ).join("");
 
-            </div>
+document.getElementById("listaGelos").innerHTML =
+  card("Gelo saborizado", "Sabores variados.", "R$ 5,00", "🧊",
+  "adicionar('Gelo saborizado',5)") +
+  card("Saco de gelo comum", "Consulte a disponibilidade.", "R$ 5,00", "🧊",
+  "adicionar('Saco de gelo comum',5)");
 
-        </section>
+function adicionar(nome, preco) {
+  carrinho.push({nome, preco});
+  atualizarCarrinho();
+}
 
-        <!-- SOBRE -->
+function selecionados(id) {
+  return [...document.getElementById(id).selectedOptions].map(o => o.value);
+}
 
-        <section class="banner" id="sobre">
+function adicionarAcai() {
+  const ingredientes = selecionados("ingredientes");
+  const frutas = selecionados("frutas");
+  const coberturas = selecionados("coberturas");
+  const extras = selecionados("extras");
 
-            <h2>Seu próximo momento favorito começa aqui!</h2>
+  if (ingredientes.length > 2 || frutas.length > 2 || coberturas.length > 2) {
+    alert("Escolha no máximo 2 ingredientes, 2 frutas e 2 coberturas.");
+    return;
+  }
 
-            <p>
-                No Pit Stop Mania, sabor e diversão fazem parte
-                da mesma experiência. Escolha o que mais gosta!
-            </p>
+  const tamanho = document.getElementById("tamanhoAcai");
+  const tipo = document.getElementById("tipoAcai").value;
+  const preco = Number(tamanho.value) + extras.length * 4;
+  const descricao = `${tipo} ${tamanho.options[tamanho.selectedIndex].text.split(" — ")[0]}`;
 
-            <a href="#contato" class="botao-amarelo">
-                Conheça o Pit Stop Mania
-            </a>
+  carrinho.push({
+    nome: descricao,
+    preco,
+    detalhes: [
+      "Ingredientes: "+(ingredientes.join(", ") || "Nenhum"),
+      "Frutas: "+(frutas.join(", ") || "Nenhuma"),
+      "Coberturas: "+(coberturas.join(", ") || "Nenhuma"),
+      "Adicionais: "+(extras.join(", ") || "Nenhum")
+    ].join(" | ")
+  });
 
-        </section>
+  atualizarCarrinho();
+  document.getElementById("carrinho").scrollIntoView({behavior:"smooth"});
+}
 
-    </main>
+function atualizarCarrinho() {
+  const area = document.getElementById("itensCarrinho");
+  if (!carrinho.length) {
+    area.textContent = "Seu carrinho está vazio.";
+  } else {
+    area.innerHTML = carrinho.map((item,i) =>
+      `<div class="cart-item"><div><strong>${item.nome}</strong><br>
+      R$ ${item.preco.toFixed(2).replace(".",",")}
+      ${item.detalhes ? `<p class="note">${item.detalhes}</p>` : ""}</div>
+      <button onclick="remover(${i})">Remover</button></div>`
+    ).join("");
+  }
+  atualizarTotal();
+}
 
-    <!-- RODAPÉ -->
+function remover(i) {
+  carrinho.splice(i,1);
+  atualizarCarrinho();
+}
 
-    <footer id="contato">
+function atualizarTotal() {
+  const subtotal = carrinho.reduce((s,item) => s + item.preco,0);
+  const taxa = Number(document.getElementById("entrega").value);
+  document.getElementById("total").textContent =
+    "Total: R$ "+(subtotal + (carrinho.length ? taxa : 0)).toFixed(2).replace(".",",");
+}
 
-        <div class="logo">
-            PIT STOP
-            <span>MANIA</span>
-        </div>
+function finalizarPedido() {
+  if (!carrinho.length) {
+    alert("Adicione pelo menos um produto ao carrinho.");
+    return;
+  }
 
-        <p>
-            Seu lugar de sabores, diversão e bons momentos.
-            <br>
-            Delivery e retirada no estabelecimento.
-        </p>
+  const nome = document.getElementById("nome").value.trim();
+  const entrega = document.getElementById("entrega");
+  const pagamento = document.getElementById("pagamento").value;
+  const endereco = document.getElementById("endereco").value.trim();
 
-        <div class="direitos">
-            © 2026 Pit Stop Mania. Todos os direitos reservados.
-        </div>
+  if (!nome) {
+    alert("Digite seu nome para continuar.");
+    return;
+  }
+  if (entrega.value === "5" && !endereco) {
+    alert("Digite o endereço para entrega.");
+    return;
+  }
 
-    </footer>
+  const subtotal = carrinho.reduce((s,item) => s + item.preco,0);
+  const taxa = Number(entrega.value);
+  const linhas = carrinho.map(item =>
+    `- ${item.nome}: R$ ${item.preco.toFixed(2).replace(".",",")}`+
+    (item.detalhes ? `\n  ${item.detalhes}` : "")
+  ).join("\n");
 
+  const mensagem =
+    `Olá! Meu nome é ${nome} e gostaria de fazer um pedido:\n\n${linhas}\n\n`+
+    `Recebimento: ${entrega.options[entrega.selectedIndex].text}\n`+
+    (taxa ? `Endereço: ${endereco}\n` : "")+
+    `Pagamento: ${pagamento}\n`+
+    `Total: R$ ${(subtotal+taxa).toFixed(2).replace(".",",")}`;
+
+  window.open("https://wa.me/553388225383?text="+encodeURIComponent(mensagem),"_blank");
+}
+</script>
 </body>
 </html>
