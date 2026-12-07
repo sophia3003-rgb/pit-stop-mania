@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pit Stop Mania: sorvetes, açaí, picolés, milk-shakes e muito mais. Confira nossas opções!">
+
+    <title>Pit Stop Mania | Sua pausa mais gostosa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --vermelho: #D71920;
+            --amarelo: #FFC928;
+            --preto: #222222;
+            --branco: #FFFFFF;
+            --cinza: #F6F6F6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--preto);
+            background: var(--branco);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        /* CABEÇALHO */
+
+        header {
+            width: 100%;
+            min-height: 85px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px #0000000c;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 25px;
+            color: var(--vermelho);
+            line-height: 1;
+        }
+
+        .logo span {
+            display: block;
+            color: var(--preto);
+            font-size: 11px;
+            letter-spacing: 5px;
+            margin-top: 5px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        nav a {
+            font-size: 14px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: var(--vermelho);
+        }
+
+        .botao-pedido {
+            background: var(--vermelho);
+            color: white;
+            padding: 13px 22px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            border: none;
+            transition: .3s;
+        }
+
+        .botao-pedido:hover {
+            background: #a90e15;
+            transform: translateY(-2px);
+        }
+
+        /* DESTAQUE PRINCIPAL */
+
+        .hero {
+            min-height: 560px;
+            padding: 70px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            background: linear-gradient(115deg, #fff 55%, #fff5e4);
+            overflow: hidden;
+        }
+
+        .hero-conteudo {
+            max-width: 550px;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            color: var(--vermelho);
+            background: #fff0ed;
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(38px, 5vw, 65px);
+            line-height: 1.12;
+            font-weight: 900;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: var(--vermelho);
+        }
+
+        .hero p {
+            color: #666;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            max-width: 460px;
+        }
+
+        .hero-imagem {
+            width: 44%;
+            max-width: 500px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 12px solid white;
+            box-shadow: 0 20px 60px #00000018;
+            position: relative;
+        }
+
+        .hero-imagem img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* CATEGORIAS */
+
+        .secao {
+            padding: 85px 8%;
+        }
+
+        .titulo-secao {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .titulo-secao span {
+            color: var(--vermelho);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .titulo-secao h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(27px, 4vw, 38px);
+            margin-top: 10px;
+        }
+
+        .titulo-secao p {
+            color: #777;
+            margin-top: 12px;
+        }
+
+        .categorias {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .categoria {
+            background: var(--cinza);
+            border-radius: 18px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: .3s;
+            border: 1px solid transparent;
+        }
+
+        .categoria:hover {
+            background: white;
+            border-color: var(--amarelo);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px #0000000c;
+        }
+
+        .categoria .icone {
+            font-size: 38px;
+            margin-bottom: 14px;
+        }
+
+        .categoria h3 {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        /* BANNER */
+
+        .banner {
+            margin: 0 8% 80px;
+            padding: 55px;
+            border-radius: 24px;
+            background: var(--vermelho);
+            color: white;
+            text-align: center;
+        }
+
+        .banner h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(25px, 4vw, 38px);
+            margin-bottom: 15px;
+        }
+
+        .banner p {
+            line-height: 1.7;
+            margin-bottom: 25px;
+            color: #ffffffdf;
+        }
+
+        .botao-amarelo {
+            display: inline-block;
+            background: var(--amarelo);
+            color: var(--preto);
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 800;
+            border: none;
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            background: var(--preto);
+            color: white;
+            padding: 45px 8% 25px;
+            text-align: center;
+        }
+
+        footer .logo {
+            color: var(--amarelo);
+            display: inline-block;
+        }
+
+        footer .logo span {
+            color: white;
+        }
+
+        footer p {
+            color: #bbbbbb;
+            font-size: 13px;
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+
+        .direitos {
+            border-top: 1px solid #ffffff20;
+            margin-top: 30px;
+            padding-top: 20px;
+            color: #999;
+            font-size: 12px;
+        }
+
+        /* CELULAR */
+
+        @media (max-width: 800px) {
+            header {
+                padding: 20px 5%;
+                flex-wrap: wrap;
+            }
+
+            nav {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 17px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 65px 7%;
+            }
+
+            .hero-conteudo {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-imagem {
+                width: 75%;
+            }
+
+            .categorias {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .banner {
+                padding: 40px 20px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .categorias {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .categoria {
+                padding: 22px 10px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header>
+        <a href="#" class="logo">
+            PIT STOP
+            <span>MANIA</span>
+        </a>
+
+        <nav>
+            <a href="#">Início</a>
+            <a href="#categorias">Cardápio</a>
+            <a href="#sobre">Sobre nós</a>
+            <a href="#contato">Contato</a>
+        </nav>
+
+        <a href="#categorias" class="botao-pedido">
+            Fazer pedido
+        </a>
+    </header>
+
+    <!-- DESTAQUE PRINCIPAL -->
+
+    <main>
+        <section class="hero">
+
+            <div class="hero-conteudo">
+
+                <span class="etiqueta">
+                    SEU MOMENTO MERECE MAIS SABOR
+                </span>
+
+                <h1>
+                    Sua pausa mais <span>gostosa!</span>
+                </h1>
+
+                <p>
+                    Sorvetes, açaí, milk-shakes e muito mais.
+                    Encontre seu favorito e aproveite cada momento
+                    com o Pit Stop Mania.
+                </p>
+
+                <a href="#categorias" class="botao-pedido">
+                    Conheça nosso cardápio
+                </a>
+
+            </div>
+
+            <div class="hero-imagem">
+                <img
+                    src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=900"
+                    alt="Sorvetes variados em uma apresentação especial"
+                >
+            </div>
+
+        </section>
+
+        <!-- CATEGORIAS -->
+
+        <section class="secao" id="categorias">
+
+            <div class="titulo-secao">
+                <span>ENCONTRE SEU FAVORITO</span>
+                <h2>O que você está com vontade?</h2>
+                <p>Temos opções para todos os gostos e momentos.</p>
+            </div>
+
+            <div class="categorias">
+
+                <div class="categoria">
+                    <div class="icone">🍦</div>
+                    <h3>Sorvetes</h3>
+                </div>
+
+                <div class="categoria">
+                    <div class="icone">🍡</div>
+                    <h3>Picolés</h3>
+                </div>
+
+                <div class="categoria">
+                    <div class="icone">🍧</div>
+                    <h3>Açaí</h3>
+                </div>
+
+                <div class="categoria">
+                    <div class="icone">🥤</div>
+                    <h3>Milk-shakes</h3>
+                </div>
+
+                <div class="categoria">
+                    <div class="icone">🍨</div>
+                    <h3>Casquinhas</h3>
+                </div>
+
+                <div class="categoria">
+                    <div class="icone">🧊</div>
+                    <h3>Potes de sorvete</h3>
+                </div>
+
+                <div class="categoria">
+                    <div class="icone">🥤</div>
+                    <h3>Bebidas</h3>
+                </div>
+
+                <div class="categoria">
+                    <div class="icone">🥟</div>
+                    <h3>Salgados</h3>
+                </div>
+
+                <div class="categoria">
+                    <div class="icone">✨</div>
+                    <h3>Outros produtos</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SOBRE -->
+
+        <section class="banner" id="sobre">
+
+            <h2>Seu próximo momento favorito começa aqui!</h2>
+
+            <p>
+                No Pit Stop Mania, sabor e diversão fazem parte
+                da mesma experiência. Escolha o que mais gosta!
+            </p>
+
+            <a href="#contato" class="botao-amarelo">
+                Conheça o Pit Stop Mania
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer id="contato">
+
+        <div class="logo">
+            PIT STOP
+            <span>MANIA</span>
+        </div>
+
+        <p>
+            Seu lugar de sabores, diversão e bons momentos.
+            <br>
+            Delivery e retirada no estabelecimento.
+        </p>
+
+        <div class="direitos">
+            © 2026 Pit Stop Mania. Todos os direitos reservados.
+        </div>
+
+    </footer>
+
+</body>
+</html>
