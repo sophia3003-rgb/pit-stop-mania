@@ -4,459 +4,429 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pit Stop Mania | Seu momento mais gostoso</title>
+<title>Pit Stop Mania | Cardápio Digital</title>
 <style>
 :root {
   --red: #d71920;
-  --yellow: #ffc928;
-  --dark: #222;
-  --light: #fff;
-  --gray: #f5f5f5;
+  --black: #171717;
+  --white: #fff;
+  --gray: #f4f4f4;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   font-family: Arial, sans-serif;
-  color: var(--dark);
-  background: var(--gray);
+  color: var(--black);
+  background: #fff;
 }
 header {
-  background: white;
-  padding: 18px 7%;
+  background: var(--white);
+  border-bottom: 4px solid var(--red);
+  padding: 15px 6%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  border-bottom: 4px solid var(--yellow);
-}
-.logo { font-size: 25px; font-weight: 900; color: var(--red); }
-.logo span { color: var(--dark); }
-header a {
-  color: var(--dark);
-  text-decoration: none;
-  font-weight: bold;
-}
-.hero {
-  background: linear-gradient(120deg, #b90e17, #ed3038);
-  color: white;
-  padding: 65px 7%;
-  text-align: center;
-}
-.hero h1 { font-size: clamp(32px, 6vw, 55px); margin-bottom: 14px; }
-.hero p { font-size: 18px; }
-.hero strong { color: var(--yellow); }
-.info {
-  background: var(--yellow);
-  padding: 15px;
-  text-align: center;
-  font-weight: bold;
-}
-main { max-width: 1150px; margin: auto; padding: 35px 18px; }
-.section-title { margin: 28px 0 18px; font-size: 27px; }
-.categories {
-  display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 30px;
 }
-.categories a {
-  background: white;
-  color: var(--red);
-  padding: 10px 15px;
-  border-radius: 22px;
-  text-decoration: none;
-  font-weight: bold;
-  border: 1px solid #eee;
-}
-.products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-}
-.product {
-  background: white;
-  border-radius: 15px;
-  padding: 20px;
-  box-shadow: 0 3px 14px #0000000c;
-}
-.product .emoji { font-size: 42px; margin-bottom: 12px; }
-.product h3 { margin-bottom: 8px; }
-.product p { color: #666; font-size: 14px; min-height: 35px; }
-.price { color: var(--red); font-size: 20px; font-weight: 900; margin: 13px 0; }
-button {
+.logo { font-size: 25px; font-weight: 900; }
+.logo span { color: var(--red); }
+header p { font-size: 13px; color: #555; margin-top: 4px; }
+.cart-button, .primary-button {
   border: 0;
-  border-radius: 9px;
-  padding: 12px 16px;
   background: var(--red);
   color: white;
+  padding: 13px 20px;
+  border-radius: 8px;
   font-weight: bold;
   cursor: pointer;
 }
-button:hover { opacity: .9; }
-.custom {
-  background: white;
-  padding: 22px;
-  border-radius: 15px;
-  margin-bottom: 25px;
-}
-.custom label { display: block; font-weight: bold; margin: 13px 0 6px; }
-select, input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  background: white;
-}
-.cart {
-  background: white;
-  border-radius: 15px;
-  padding: 22px;
-  margin-top: 40px;
-}
-.cart-item {
+.hero {
+  min-height: 340px;
+  padding: 55px 7%;
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid #eee;
-}
-.cart-item button { padding: 6px 10px; background: #555; }
-.total { font-size: 23px; font-weight: 900; margin: 20px 0; }
-.checkout { width: 100%; font-size: 16px; }
-.note { color: #666; font-size: 13px; margin-top: 10px; }
-footer {
-  margin-top: 45px;
-  background: var(--dark);
+  align-items: center;
   color: white;
-  padding: 30px 7%;
-  text-align: center;
-  line-height: 1.8;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.82), rgba(0,0,0,.12)),
+    url("https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=1600&q=85") center/cover;
 }
-footer a { color: var(--yellow); }
+.hero-content { max-width: 520px; }
+.hero h1 { font-size: clamp(36px, 6vw, 58px); margin-bottom: 14px; }
+.hero p { font-size: 18px; line-height: 1.5; margin-bottom: 22px; }
+.checkered {
+  height: 18px;
+  background-color: white;
+  background-image: conic-gradient(#171717 25%, white 0 50%, #171717 0 75%, white 0);
+  background-size: 36px 36px;
+}
+section { padding: 38px 6%; }
+.section-title { font-size: 27px; margin-bottom: 20px; }
+.section-title span { color: var(--red); }
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 14px;
+}
+.category {
+  text-decoration: none;
+  color: var(--black);
+  text-align: center;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 18px 8px;
+  font-weight: bold;
+  transition: .2s;
+}
+.category:hover { border-color: var(--red); transform: translateY(-3px); }
+.category .symbol { display: block; font-size: 30px; margin-bottom: 8px; }
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+.product {
+  border: 1px solid #e9e9e9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 4px 15px #0000000b;
+}
+.product img { width: 100%; height: 175px; object-fit: cover; display: block; }
+.product-info { padding: 16px; }
+.product h3 { font-size: 18px; margin-bottom: 7px; }
+.product p { color: #666; font-size: 13px; min-height: 34px; line-height: 1.4; }
+.price { color: var(--red); font-size: 20px; font-weight: 900; margin: 13px 0; }
+.product button {
+  width: 100%; padding: 11px; border: 0; border-radius: 7px;
+  color: white; background: var(--black); font-weight: bold; cursor: pointer;
+}
+.product button:hover { background: var(--red); }
+.notice {
+  background: #fff3f3;
+  border-left: 4px solid var(--red);
+  padding: 15px;
+  margin: 20px 0;
+  line-height: 1.5;
+}
+.cart-panel {
+  background: var(--gray);
+  border-radius: 14px;
+  padding: 22px;
+  max-width: 700px;
+  margin: auto;
+}
+.cart-line {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid #ddd;
+}
+.cart-line button {
+  border: 0; color: var(--red); background: none; cursor: pointer;
+  font-weight: bold;
+}
+.total { font-size: 22px; font-weight: 900; margin: 18px 0; }
+.checkout-fields { display: grid; gap: 10px; margin-top: 16px; }
+input, select, textarea {
+  width: 100%; padding: 12px; border: 1px solid #ccc;
+  border-radius: 7px; font: inherit; background: white;
+}
+footer { background: var(--black); color: white; padding: 30px 6%; text-align: center; line-height: 1.8; }
+footer strong { color: #ff5555; }
 @media(max-width:600px) {
-  header { flex-direction: column; }
-  .hero { padding: 48px 18px; }
+  header { padding: 14px 5%; }
+  .hero { min-height: 300px; padding: 40px 6%; }
+  section { padding: 30px 5%; }
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">PIT STOP <span>MANIA</span></div>
-  <a href="#carrinho">Meu carrinho 🛒</a>
+  <div>
+    <div class="logo">PIT STOP <span>MANIA</span></div>
+    <p>Uma pausa cheia de sabor!</p>
+  </div>
+  <button class="cart-button" onclick="document.querySelector('#carrinho').scrollIntoView({behavior:'smooth'})">
+    Meu carrinho (<span id="cart-count">0</span>)
+  </button>
 </header>
 
-<section class="hero">
-  <h1>Sua pausa mais gostosa!</h1>
-  <p>Escolha seus favoritos e peça sem sair de casa.</p>
-  <p><strong>Entrega e retirada disponíveis.</strong></p>
+<div class="hero">
+  <div class="hero-content">
+    <h1>Sua pausa mais gostosa!</h1>
+    <p>Açaí, sorvetes, milk-shakes e muito mais. Escolha seus favoritos!</p>
+    <button class="primary-button" onclick="document.querySelector('#cardapio').scrollIntoView({behavior:'smooth'})">
+      VER CARDÁPIO
+    </button>
+  </div>
+</div>
+<div class="checkered"></div>
+
+<section>
+  <h2 class="section-title">Explore nosso <span>cardápio</span></h2>
+  <div class="categories">
+    <a class="category" href="#acai"><span class="symbol">🍧</span>Açaí</a>
+    <a class="category" href="#milkshakes"><span class="symbol">🥤</span>Milk-shakes</a>
+    <a class="category" href="#sorvetes"><span class="symbol">🍨</span>Sorvetes</a>
+    <a class="category" href="#picoles"><span class="symbol">🍦</span>Picolés</a>
+    <a class="category" href="#bebidas"><span class="symbol">🥤</span>Bebidas</a>
+    <a class="category" href="#gelos"><span class="symbol">🧊</span>Gelos</a>
+  </div>
 </section>
 
-<div class="info">
-  Entrega em Carlos Chagas: R$ 5,00 · Retirada na loja: grátis
-</div>
+<div class="checkered"></div>
 
-<main>
-  <h2 class="section-title">O que você está procurando?</h2>
-  <nav class="categories">
-    <a href="#acai">Açaí e cupuaçu</a>
-    <a href="#milkshake">Milk-shakes</a>
-    <a href="#sorvetes">Sorvetes</a>
-    <a href="#picoles">Picolés</a>
-    <a href="#bebidas">Bebidas</a>
-    <a href="#salgados">Salgados</a>
-    <a href="#gelos">Gelos</a>
-    <a href="#hortifruti">Hortifruti</a>
-  </nav>
+<section id="cardapio">
+  <h2 class="section-title" id="acai">Açaí e <span>cremes</span></h2>
+  <div class="products">
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=700&q=85" alt="Copo de açaí com frutas e acompanhamentos">
+      <div class="product-info">
+        <h3>Açaí 250 ml</h3><p>Monte do seu jeito com acompanhamentos.</p>
+        <div class="price">R$ 10,00</div>
+        <button onclick="add('Açaí 250 ml',10)">Adicionar</button>
+      </div>
+    </article>
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=700&q=85" alt="Açaí servido em copo">
+      <div class="product-info">
+        <h3>Açaí 300 ml</h3><p>Com acompanhamentos à sua escolha.</p>
+        <div class="price">R$ 12,00</div>
+        <button onclick="add('Açaí 300 ml',12)">Adicionar</button>
+      </div>
+    </article>
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=700&q=85" alt="Açaí com frutas">
+      <div class="product-info">
+        <h3>Açaí 500 ml</h3><p>Com acompanhamentos à sua escolha.</p>
+        <div class="price">R$ 15,00</div>
+        <button onclick="add('Açaí 500 ml',15)">Adicionar</button>
+      </div>
+    </article>
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=700&q=85" alt="Açaí em copo grande">
+      <div class="product-info">
+        <h3>Açaí 700 ml</h3><p>Com acompanhamentos à sua escolha.</p>
+        <div class="price">R$ 20,00</div>
+        <button onclick="add('Açaí 700 ml',20)">Adicionar</button>
+      </div>
+    </article>
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=700&q=85" alt="Açaí em copo">
+      <div class="product-info">
+        <h3>Açaí 1 litro</h3><p>Para compartilhar ou aproveitar bastante.</p>
+        <div class="price">R$ 22,00</div>
+        <button onclick="add('Açaí 1 litro',22)">Adicionar</button>
+      </div>
+    </article>
+  </div>
 
-  <section id="acai">
-    <h2 class="section-title">Açaí e cupuaçu</h2>
-    <div class="custom">
-      <h3>Monte seu açaí ou cupuaçu</h3>
-      <p>Escolha o tamanho e personalize com seus acompanhamentos.</p>
-      <label for="tipoAcai">Produto</label>
-      <select id="tipoAcai">
-        <option>Açaí</option>
-        <option>Cupuaçu</option>
-        <option>Açaí com cupuaçu</option>
-        <option>Frozen</option>
-        <option>Açaí zero</option>
+  <h2 class="section-title" id="milkshakes" style="margin-top:42px">Milk-<span>shakes</span></h2>
+  <div class="products">
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=85" alt="Milk-shake cremoso">
+      <div class="product-info">
+        <h3>Milk-shake 300 ml</h3><p>Escolha entre nossos sabores disponíveis.</p>
+        <div class="price">R$ 10,00</div>
+        <button onclick="add('Milk-shake 300 ml',10)">Adicionar</button>
+      </div>
+    </article>
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=85" alt="Milk-shake servido gelado">
+      <div class="product-info">
+        <h3>Milk-shake 500 ml</h3><p>Escolha entre nossos sabores disponíveis.</p>
+        <div class="price">R$ 12,00</div>
+        <button onclick="add('Milk-shake 500 ml',12)">Adicionar</button>
+      </div>
+    </article>
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=85" alt="Milk-shake grande">
+      <div class="product-info">
+        <h3>Milk-shake 700 ml</h3><p>Escolha entre nossos sabores disponíveis.</p>
+        <div class="price">R$ 15,00</div>
+        <button onclick="add('Milk-shake 700 ml',15)">Adicionar</button>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="section-title" id="sorvetes" style="margin-top:42px">Potes de <span>sorvete</span></h2>
+  <div class="products">
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1501446529957-6226bd447c46?auto=format&fit=crop&w=700&q=85" alt="Sorvete artesanal">
+      <div class="product-info">
+        <h3>Sorvete artesanal 1 litro</h3><p>Consulte os sabores disponíveis.</p>
+        <div class="price">R$ 15,00</div>
+        <button onclick="add('Sorvete artesanal 1 litro',15)">Adicionar</button>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="section-title" id="picoles" style="margin-top:42px">Nossos <span>picolés</span></h2>
+  <div class="products">
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1560008581-09826d1de69e?auto=format&fit=crop&w=700&q=85" alt="Picolé colorido">
+      <div class="product-info">
+        <h3>Picolé tradicional ou especial</h3><p>Consulte os sabores disponíveis.</p>
+        <div class="price">R$ 3,00</div>
+        <button onclick="add('Picolé tradicional ou especial',3)">Adicionar</button>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="section-title" id="bebidas" style="margin-top:42px">Bebidas <span>geladas</span></h2>
+  <div class="products">
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=700&q=85" alt="Lata de refrigerante">
+      <div class="product-info">
+        <h3>Refrigerante lata</h3><p>Consulte as marcas disponíveis.</p>
+        <div class="price">R$ 4,00</div>
+        <button onclick="add('Refrigerante lata',4)">Adicionar</button>
+      </div>
+    </article>
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=700&q=85" alt="Garrafa de água">
+      <div class="product-info">
+        <h3>Água</h3><p>Com ou sem gás.</p>
+        <div class="price">R$ 4,00</div>
+        <button onclick="add('Água',4)">Adicionar</button>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="section-title" id="gelos" style="margin-top:42px">Gelos e <span>mais</span></h2>
+  <div class="products">
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1517520287167-4bbf64a00d66?auto=format&fit=crop&w=700&q=85" alt="Cubos de gelo">
+      <div class="product-info">
+        <h3>Saco de gelo</h3><p>Gelo comum para sua bebida.</p>
+        <div class="price">R$ 5,00</div>
+        <button onclick="add('Saco de gelo',5)">Adicionar</button>
+      </div>
+    </article>
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1517520287167-4bbf64a00d66?auto=format&fit=crop&w=700&q=85" alt="Gelo">
+      <div class="product-info">
+        <h3>Gelo saborizado</h3><p>Consulte os sabores disponíveis.</p>
+        <div class="price">R$ 5,00</div>
+        <button onclick="add('Gelo saborizado',5)">Adicionar</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="checkered"></div>
+
+<section id="carrinho">
+  <h2 class="section-title">Seu <span>carrinho</span></h2>
+  <div class="cart-panel">
+    <div id="cart-items">Seu carrinho está vazio.</div>
+    <div class="total">Total: R$ <span id="total">0,00</span></div>
+    <div class="checkout-fields">
+      <input id="customer" placeholder="Seu nome">
+      <select id="delivery">
+        <option value="retirada">Retirada na loja — grátis</option>
+        <option value="entrega">Entrega — taxa de R$ 5,00</option>
       </select>
-      <label for="tamanhoAcai">Tamanho</label>
-      <select id="tamanhoAcai">
-        <option value="10">250 ml — R$ 10,00</option>
-        <option value="12">300 ml — R$ 12,00</option>
-        <option value="15">500 ml — R$ 15,00</option>
-        <option value="20">700 ml — R$ 20,00</option>
-        <option value="22">1 litro — R$ 22,00</option>
+      <input id="address" placeholder="Endereço para entrega (se necessário)">
+      <select id="payment">
+        <option value="">Forma de pagamento</option>
+        <option>Pix</option>
+        <option>Dinheiro</option>
+        <option>Cartão</option>
       </select>
-      <label for="ingredientes">Ingredientes (até 2 inclusos)</label>
-      <select id="ingredientes" multiple size="4">
-        <option>Leite em pó</option><option>Granola</option>
-        <option>Paçoca</option><option>Sucrilhos</option>
-        <option>Choco Balls</option><option>Ovomaltine</option>
-        <option>Flocos de arroz</option>
-      </select>
-      <label for="frutas">Frutas (até 2 inclusas)</label>
-      <select id="frutas" multiple size="4">
-        <option>Banana</option><option>Morango</option>
-        <option>Manga</option><option>Uva</option>
-        <option>Kiwi</option><option>Abacaxi</option>
-        <option>Pêssego</option>
-      </select>
-      <label for="coberturas">Coberturas (até 2 inclusas)</label>
-      <select id="coberturas" multiple size="4">
-        <option>Leite condensado</option><option>Mel</option>
-        <option>Nutella</option><option>Chantilly</option>
-        <option>Mousse</option><option>Mousse de morango</option>
-        <option>Cobertura de sorvete</option>
-      </select>
-      <label for="extras">Adicionais pagos (R$ 4,00 cada)</label>
-      <select id="extras" multiple size="4">
-        <option>Castanha</option><option>Confetes</option>
-        <option>Nutella extra</option><option>Morango extra</option>
-        <option>Bis</option><option>Kit Kat</option><option>Mousse extra</option>
-      </select>
-      <button onclick="adicionarAcai()">Adicionar ao carrinho</button>
-      <p class="note">Selecione até 2 opções em cada grupo incluso. Cada adicional extra custa R$ 4,00.</p>
+      <textarea id="observation" placeholder="Observações do pedido (opcional)"></textarea>
+      <button class="primary-button" onclick="checkout()">FINALIZAR PELO WHATSAPP</button>
     </div>
-  </section>
-
-  <section id="milkshake">
-    <h2 class="section-title">Milk-shakes</h2>
-    <div class="products" id="listaMilk"></div>
-  </section>
-
-  <section id="sorvetes">
-    <h2 class="section-title">Sorvetes de 1 litro</h2>
-    <div class="products" id="listaSorvetes"></div>
-  </section>
-
-  <section id="picoles">
-    <h2 class="section-title">Picolés</h2>
-    <div class="products" id="listaPicoles"></div>
-  </section>
-
-  <section id="bebidas">
-    <h2 class="section-title">Bebidas</h2>
-    <div class="products" id="listaBebidas"></div>
-  </section>
-
-  <section id="salgados">
-    <h2 class="section-title">Salgados fritos</h2>
-    <div class="products" id="listaSalgados"></div>
-    <p class="note">Preços e disponibilidade serão atualizados pela administração.</p>
-  </section>
-
-  <section id="gelos">
-    <h2 class="section-title">Gelos</h2>
-    <div class="products" id="listaGelos"></div>
-  </section>
-
-  <section id="hortifruti">
-    <h2 class="section-title">Hortifruti</h2>
-    <div class="products">
-      <article class="product">
-        <div class="emoji">🥬</div>
-        <h3>Verduras e legumes</h3>
-        <p>Consulte os produtos disponíveis e seus preços.</p>
-        <div class="price">Consulte</div>
-      </article>
-    </div>
-  </section>
-
-  <section class="cart" id="carrinho">
-    <h2>Seu carrinho 🛒</h2>
-    <div id="itensCarrinho">Seu carrinho está vazio.</div>
-    <div class="total" id="total">Total: R$ 0,00</div>
-
-    <label for="entrega">Como deseja receber?</label>
-    <select id="entrega" onchange="atualizarTotal()">
-      <option value="5">Entrega — R$ 5,00</option>
-      <option value="0">Retirada na loja — grátis</option>
-    </select>
-
-    <label for="pagamento">Forma de pagamento</label>
-    <select id="pagamento">
-      <option>Pix</option>
-      <option>Dinheiro</option>
-      <option>Cartão</option>
-    </select>
-
-    <label for="nome">Seu nome</label>
-    <input id="nome" placeholder="Digite seu nome">
-
-    <label for="endereco">Endereço para entrega (se necessário)</label>
-    <input id="endereco" placeholder="Rua, número e bairro">
-
-    <button class="checkout" onclick="finalizarPedido()">Finalizar pedido pelo WhatsApp</button>
-    <p class="note">Pedidos atendidos pela unidade 3 do Pit Stop Mania.</p>
-  </section>
-</main>
+  </div>
+</section>
 
 <footer>
-  <h2>PIT STOP MANIA</h2>
-  <p>Rua Marechal Deodoro, nº 127 — Carlos Chagas/MG</p>
-  <p>Todos os dias: 9h às 21h · Domingo: até 17h</p>
-  <p>WhatsApp: (33) 8822-5383</p>
+  <strong>PIT STOP MANIA</strong><br>
+  Rua Marechal Deodoro, 127 — Carlos Chagas/MG<br>
+  Segunda a sábado: 9h às 21h | Domingo: até 17h<br>
+  Pedidos e entregas: unidade principal
 </footer>
 
 <script>
-const carrinho = [];
+let cart = [];
 
-const sabores = ["Chocolate","Maracujá","Creme","Morango","Flocos","Blue Ice","Amendoim","Coco"];
-
-function card(titulo, descricao, preco, emoji, acao) {
-  return `<article class="product">
-    <div class="emoji">${emoji}</div>
-    <h3>${titulo}</h3>
-    <p>${descricao}</p>
-    <div class="price">${preco}</div>
-    <button onclick="${acao}">Adicionar ao carrinho</button>
-  </article>`;
+function money(value) {
+  return value.toFixed(2).replace('.', ',');
 }
 
-document.getElementById("listaMilk").innerHTML = [300,500,700].map((ml,i) =>
-  card("Milk-shake "+ml+" ml", sabores.join(", "), "R$ "+[10,12,15][i]+",00", "🥤",
-  `adicionar('${"Milk-shake "+ml+" ml"}',${[10,12,15][i]})`)
-).join("");
-
-document.getElementById("listaSorvetes").innerHTML =
-  card("Sorvete artesanal — 1 litro", sabores.join(", "), "R$ 15,00", "🍨",
-  "adicionar('Sorvete artesanal 1 litro',15)") +
-  card("Sorvetes de marca — 1 litro", "Marcas e sabores variados. Consulte a disponibilidade.", "A partir de R$ 30,00", "🍦",
-  "alert('Consulte a loja para confirmar a marca e o preço.')");
-
-document.getElementById("listaPicoles").innerHTML =
-  card("Picolé tradicional ou especial", "Sabores variados.", "R$ 3,00", "🍡",
-  "adicionar('Picolé tradicional ou especial',3)") +
-  card("Picolés de marca", "Nestlé, Hibom, Magnum e outros. Consulte os sabores.", "A partir de R$ 12,00", "🍦",
-  "alert('Consulte a loja para confirmar o produto e o preço.')");
-
-document.getElementById("listaBebidas").innerHTML =
-  card("Refrigerante em lata", "Coca-Cola, Fanta, Pepsi, Guaraná e Sukita.", "R$ 4,00", "🥤",
-  "adicionar('Refrigerante em lata',4)") +
-  card("Refrigerante 2 litros", "Marcas e preços variados.", "Consulte", "🥤",
-  "alert('Consulte os preços disponíveis pelo WhatsApp.')") +
-  card("Água mineral", "Com ou sem gás.", "R$ 4,00", "💧",
-  "adicionar('Água mineral',4)") +
-  card("Energéticos", "Marcas e opções variadas.", "A partir de R$ 10,00", "⚡",
-  "alert('Consulte a loja para confirmar o produto e o preço.')");
-
-document.getElementById("listaSalgados").innerHTML =
-  ["Frango","Catupiry","Carne","Queijo e presunto"].map(s =>
-    card("Salgado de "+s, "Salgado frito.", "Preço a consultar", "🥟",
-    `alert('O preço do salgado de ${s} será confirmado pela loja.')`)
-  ).join("");
-
-document.getElementById("listaGelos").innerHTML =
-  card("Gelo saborizado", "Sabores variados.", "R$ 5,00", "🧊",
-  "adicionar('Gelo saborizado',5)") +
-  card("Saco de gelo comum", "Consulte a disponibilidade.", "R$ 5,00", "🧊",
-  "adicionar('Saco de gelo comum',5)");
-
-function adicionar(nome, preco) {
-  carrinho.push({nome, preco});
-  atualizarCarrinho();
+function add(name, price) {
+  const existing = cart.find(item => item.name === name);
+  if (existing) existing.quantity++;
+  else cart.push({name, price, quantity: 1});
+  renderCart();
 }
 
-function selecionados(id) {
-  return [...document.getElementById(id).selectedOptions].map(o => o.value);
+function removeItem(index) {
+  cart.splice(index, 1);
+  renderCart();
 }
 
-function adicionarAcai() {
-  const ingredientes = selecionados("ingredientes");
-  const frutas = selecionados("frutas");
-  const coberturas = selecionados("coberturas");
-  const extras = selecionados("extras");
+function renderCart() {
+  const list = document.getElementById('cart-items');
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+  document.getElementById('cart-count').textContent = count;
 
-  if (ingredientes.length > 2 || frutas.length > 2 || coberturas.length > 2) {
-    alert("Escolha no máximo 2 ingredientes, 2 frutas e 2 coberturas.");
-    return;
-  }
-
-  const tamanho = document.getElementById("tamanhoAcai");
-  const tipo = document.getElementById("tipoAcai").value;
-  const preco = Number(tamanho.value) + extras.length * 4;
-  const descricao = `${tipo} ${tamanho.options[tamanho.selectedIndex].text.split(" — ")[0]}`;
-
-  carrinho.push({
-    nome: descricao,
-    preco,
-    detalhes: [
-      "Ingredientes: "+(ingredientes.join(", ") || "Nenhum"),
-      "Frutas: "+(frutas.join(", ") || "Nenhuma"),
-      "Coberturas: "+(coberturas.join(", ") || "Nenhuma"),
-      "Adicionais: "+(extras.join(", ") || "Nenhum")
-    ].join(" | ")
-  });
-
-  atualizarCarrinho();
-  document.getElementById("carrinho").scrollIntoView({behavior:"smooth"});
-}
-
-function atualizarCarrinho() {
-  const area = document.getElementById("itensCarrinho");
-  if (!carrinho.length) {
-    area.textContent = "Seu carrinho está vazio.";
+  if (!cart.length) {
+    list.innerHTML = 'Seu carrinho está vazio.';
   } else {
-    area.innerHTML = carrinho.map((item,i) =>
-      `<div class="cart-item"><div><strong>${item.nome}</strong><br>
-      R$ ${item.preco.toFixed(2).replace(".",",")}
-      ${item.detalhes ? `<p class="note">${item.detalhes}</p>` : ""}</div>
-      <button onclick="remover(${i})">Remover</button></div>`
-    ).join("");
-  }
-  atualizarTotal();
-}
-
-function remover(i) {
-  carrinho.splice(i,1);
-  atualizarCarrinho();
-}
-
-function atualizarTotal() {
-  const subtotal = carrinho.reduce((s,item) => s + item.preco,0);
-  const taxa = Number(document.getElementById("entrega").value);
-  document.getElementById("total").textContent =
-    "Total: R$ "+(subtotal + (carrinho.length ? taxa : 0)).toFixed(2).replace(".",",");
-}
-
-function finalizarPedido() {
-  if (!carrinho.length) {
-    alert("Adicione pelo menos um produto ao carrinho.");
-    return;
+    list.innerHTML = cart.map((item, index) => `
+      <div class="cart-line">
+        <div>
+          <strong>${item.name}</strong><br>
+          ${item.quantity} x R$ ${money(item.price)}
+        </div>
+        <div>
+          <strong>R$ ${money(item.price * item.quantity)}</strong><br>
+          <button onclick="removeItem(${index})">Remover</button>
+        </div>
+      </div>
+    `).join('');
   }
 
-  const nome = document.getElementById("nome").value.trim();
-  const entrega = document.getElementById("entrega");
-  const pagamento = document.getElementById("pagamento").value;
-  const endereco = document.getElementById("endereco").value.trim();
-
-  if (!nome) {
-    alert("Digite seu nome para continuar.");
-    return;
-  }
-  if (entrega.value === "5" && !endereco) {
-    alert("Digite o endereço para entrega.");
-    return;
-  }
-
-  const subtotal = carrinho.reduce((s,item) => s + item.preco,0);
-  const taxa = Number(entrega.value);
-  const linhas = carrinho.map(item =>
-    `- ${item.nome}: R$ ${item.preco.toFixed(2).replace(".",",")}`+
-    (item.detalhes ? `\n  ${item.detalhes}` : "")
-  ).join("\n");
-
-  const mensagem =
-    `Olá! Meu nome é ${nome} e gostaria de fazer um pedido:\n\n${linhas}\n\n`+
-    `Recebimento: ${entrega.options[entrega.selectedIndex].text}\n`+
-    (taxa ? `Endereço: ${endereco}\n` : "")+
-    `Pagamento: ${pagamento}\n`+
-    `Total: R$ ${(subtotal+taxa).toFixed(2).replace(".",",")}`;
-
-  window.open("https://wa.me/553388225383?text="+encodeURIComponent(mensagem),"_blank");
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  document.getElementById('total').textContent = money(subtotal);
 }
+
+document.getElementById('delivery').addEventListener('change', updateTotal);
+
+function updateTotal() {
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const fee = document.getElementById('delivery').value === 'entrega' && cart.length ? 5 : 0;
+  document.getElementById('total').textContent = money(subtotal + fee);
+}
+
+function checkout() {
+  if (!cart.length) return alert('Adicione pelo menos um produto ao carrinho.');
+  const name = document.getElementById('customer').value.trim();
+  const payment = document.getElementById('payment').value;
+  const delivery = document.getElementById('delivery').value;
+  const address = document.getElementById('address').value.trim();
+  const observation = document.getElementById('observation').value.trim();
+
+  if (!name || !payment) return alert('Preencha seu nome e a forma de pagamento.');
+  if (delivery === 'entrega' && !address) return alert('Informe o endereço para entrega.');
+s
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const fee = delivery === 'entrega' ? 5 : 0;
+  const total = subtotal + fee;
+
+  let message = `Olá! Quero fazer um pedido na Pit Stop Mania.\nNome: ${name}\n\n`;
+  cart.forEach(item => {
+    message += `${item.quantity}x ${item.name} — R$ ${money(item.price * item.quantity)}\n`;
+  });
+  message += `\n${delivery === 'entrega' ? 'Entrega: ' + address : 'Retirada na loja'}`;
+  message += `\nPagamento: ${payment}`;
+  if (observation) message += `\nObservações: ${observation}`;
+  message += `\nTaxa de entrega: R$ ${money(fee)}\nTotal: R$ ${money(total)}`;
+
+  window.open('https://wa.me/553388225383?text=' + encodeURIComponent(message), '_blank');
+}
+
+renderCart();
 </script>
 </body>
 </html>
